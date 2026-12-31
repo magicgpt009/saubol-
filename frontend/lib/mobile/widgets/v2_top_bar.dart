@@ -11,6 +11,7 @@ class V2TopBar extends StatelessWidget {
     super.key,
     this.version,
     this.title,
+    this.subtitle,
     this.onBack,
     this.onSettings,
     this.onVersionClick,
@@ -19,6 +20,7 @@ class V2TopBar extends StatelessWidget {
 
   final String? version;
   final String? title;
+  final String? subtitle;
   final VoidCallback? onBack;
   final VoidCallback? onSettings;
   final VoidCallback? onVersionClick;
@@ -40,12 +42,46 @@ class V2TopBar extends StatelessWidget {
               children: [
                 if (onBack != null)
                   V2BackButton(onPressed: onBack!)
+                else if (subtitle != null && title != null)
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title!,
+                        style: TextStyle(
+                          fontFamily: V2Fonts.display,
+                          color: c.textPrimary,
+                          fontSize: 26,
+                          height: 1.1,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      GestureDetector(
+                        key: const ValueKey('v2_version_label'),
+                        onTap: onVersionClick,
+                        child: Text(
+                          subtitle!,
+                          style: TextStyle(
+                            fontFamily: V2Fonts.version,
+                            color: c.version,
+                            fontSize: 12,
+                            height: 1.2,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 0.4,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
                 else if (version != null)
                   V2VersionPill(version: version!, onTap: onVersionClick),
               ],
             ),
           ),
-          if (title != null)
+          if (title != null && subtitle == null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 108),
               child: Text(

@@ -61,7 +61,7 @@ void main() {
   });
 
   test('releasesPage указывает на GitHub-репозиторий проекта', () {
-    expect(UpdateService.releasesPage, contains('github.com/luminescq/focsq'));
+    expect(UpdateService.releasesPage, contains('github.com/magicgpt009/saubol-'));
     expect(UpdateService.releasesPage, startsWith('https://'));
   });
 }

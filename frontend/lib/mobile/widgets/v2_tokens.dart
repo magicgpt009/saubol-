@@ -143,24 +143,24 @@ class V2ColorScheme {
 
   /// Точная палитра `V2FocsqColors` из Kotlin `V2Colors.kt`.
   static const V2ColorScheme dark = V2ColorScheme(
-    background: Color(0xFF0A0A0A),
+    background: Color(0xFF0E4CA8),
     surface: Color(0xFF1C1C1C),
     surfaceElevated: Color(0xFF222222),
     field: Color(0xFF2B2C31),
     outline: Color(0xFF262626),
     textPrimary: Color(0xFFF2F2F2),
     textSecondary: Color(0xFF9A9DA3),
-    textMuted: Color(0xFF666666),
+    textMuted: Color(0xFF9DB4D8),
     accent: Color(0xFFF2F2F2),
     onAccent: Color(0xFF0A0A0A),
     accentSoft: Color(0xFF252525),
-    flower: Color(0xFF555555),
+    flower: Color(0xFFC7D9F7),
     contrast: Color(0xFFD9D9D9),
     onContrast: Color(0xFF0A0A0A),
     hero: Color(0xFF1C1C1C),
     onHero: Color(0xFFF2F2F2),
     heroRow: Color(0xFF2B2C31),
-    navSelected: Color(0xFF2B2C31),
+    navSelected: Color(0xFF1E7B36),
     bottomSurface: Color(0xFF1C1C1C),
     terminal: Color(0xFF09090D),
     terminalText: Color(0xFFF2F2F2),
@@ -168,7 +168,7 @@ class V2ColorScheme {
     success: Color(0xFF4CC38A),
     warning: Color(0xFFF2B84B),
     error: Color(0xFFE5484D),
-    version: Color(0xFF9A9DA3),
+    version: Color(0xFF8FBEF7),
   );
 
   /// Точная светлая палитра `V2FocsqLightColors` из Kotlin `V2Colors.kt`.
@@ -233,6 +233,9 @@ class V2Colors {
   V2Colors._();
 
   static const Color background = Color(0xFF0A0A0A);
+
+  /// Зелёная нижняя полоса главного экрана Saubol.
+  static const Color saubolGreen = Color(0xFF2E9E48);
   static const Color surface = Color(0xFF1C1C1C);
   static const Color surfaceElevated = Color(0xFF222222);
   static const Color field = Color(0xFF2B2C31);

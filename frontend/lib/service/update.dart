@@ -60,9 +60,9 @@ class UpdateService {
   UpdateService._();
 
   static const String _releasesApi =
-      'https://api.github.com/repos/luminescq/focsq/releases/latest';
+      'https://api.github.com/repos/magicgpt009/saubol-/releases/latest';
   static const String _releasesPage =
-      'https://github.com/luminescq/focsq/releases';
+      'https://github.com/magicgpt009/saubol-/releases';
 
   static const Duration _autoInterval = Duration(hours: 6);
 

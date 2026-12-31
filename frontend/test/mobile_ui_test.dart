@@ -8,7 +8,6 @@ import 'package:frontend/mobile/screen/mobile_root.dart';
 import 'package:frontend/mobile/widgets/v2_bottom_bar.dart';
 import 'package:frontend/mobile/widgets/v2_buttons.dart';
 import 'package:frontend/mobile/widgets/v2_flower_button.dart';
-import 'package:frontend/mobile/widgets/v2_top_bar.dart';
 import 'package:frontend/models/server_profile.dart';
 import 'package:frontend/service/db.dart';
 import 'package:frontend/service/logs.dart';
@@ -94,7 +93,7 @@ void main() {
       expect(find.text('Test Node'), findsOneWidget);
 
       // 1. Version sheet
-      await tester.tap(find.byType(V2VersionPill).first);
+      await tester.tap(find.byKey(const ValueKey('v2_version_label')));
       await verifySheetClosed('Version sheet');
 
       // 2. Add menu -> manual profile modal & subscription import modal
@@ -130,7 +129,7 @@ void main() {
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 60));
       }
-      expect(find.text(S.mobTabLogs), findsOneWidget);
+      expect(find.text(S.mobTabLogs), findsWidgets);
       expect(find.text('alpha line'), findsOneWidget);
       expect(find.text('beta line'), findsOneWidget);
       await tester.enterText(
@@ -256,7 +255,10 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(aboutFinder);
       await tester.pump(const Duration(milliseconds: 350));
-      expect(find.text(S.mobWorkedOnProject), findsOneWidget);
+      expect(find.text(S.mobDesignBy), findsOneWidget);
+      // Блок ссылок на авторов удалён.
+      expect(find.text('amurcanov'), findsNothing);
+      expect(find.text('luminescq'), findsNothing);
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();

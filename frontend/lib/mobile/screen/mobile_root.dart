@@ -125,27 +125,45 @@ class _MobileRootState extends State<MobileRoot> {
             },
             child: Scaffold(
               backgroundColor: colors.background,
-              body: SafeArea(
-                child: Stack(
-                  children: [
-                    TickerMode(
-                      enabled: _overlay == _MobileOverlay.none,
-                      child: IgnorePointer(
-                        ignoring: _overlay != _MobileOverlay.none,
-                        child: _buildMainShell(),
+              body: Stack(
+                children: [
+                  Positioned.fill(
+                    child: SafeArea(
+                      child: Stack(
+                        children: [
+                          TickerMode(
+                            enabled: _overlay == _MobileOverlay.none,
+                            child: IgnorePointer(
+                              ignoring: _overlay != _MobileOverlay.none,
+                              child: _buildMainShell(),
+                            ),
+                          ),
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              ignoring:
+                                  _overlay == _MobileOverlay.none,
+                              child: V2Animations.overlaySwitcher(
+                                skipKey: const ValueKey('overlay_empty'),
+                                child: _buildOverlay(colors),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    Positioned.fill(
-                      child: IgnorePointer(
-                        ignoring: _overlay == _MobileOverlay.none,
-                        child: V2Animations.overlaySwitcher(
-                          skipKey: const ValueKey('overlay_empty'),
-                          child: _buildOverlay(colors),
-                        ),
-                      ),
+                  ),
+                  // Зелёная полоса продолжается в зону системной навигации.
+                  if (_overlay == _MobileOverlay.none &&
+                      MediaQuery.viewPaddingOf(context).bottom > 0)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: MediaQuery.viewPaddingOf(context).bottom,
+                      child:
+                          const ColoredBox(color: V2Colors.saubolGreen),
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
           ),
@@ -223,14 +241,19 @@ class _MobileRootState extends State<MobileRoot> {
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            V2Sizes.screenPadding,
-            0,
-            V2Sizes.screenPadding,
-            V2Sizes.bottomBarMargin,
+        // Горы и зелёная полоса с меню (дизайн Saubol).
+        const _MountainsSilhouette(),
+        ColoredBox(
+          color: V2Colors.saubolGreen,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              V2Sizes.screenPadding,
+              8,
+              V2Sizes.screenPadding,
+              V2Sizes.bottomBarMargin,
+            ),
+            child: V2BottomBar(selected: _tab, onSelect: _selectTab),
           ),
-          child: V2BottomBar(selected: _tab, onSelect: _selectTab),
         ),
       ],
     );
@@ -286,4 +309,62 @@ class _MobileRootState extends State<MobileRoot> {
         return const SizedBox.shrink(key: ValueKey('overlay_empty'));
     }
   }
+}
+
+/// Белый силуэт гор над зелёной полосой (дизайн Saubol).
+class _MountainsSilhouette extends StatelessWidget {
+  const _MountainsSilhouette();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SizedBox(
+      height: 78,
+      width: double.infinity,
+      child: RepaintBoundary(
+        child: CustomPaint(painter: _MountainsPainter()),
+      ),
+    );
+  }
+}
+
+class _MountainsPainter extends CustomPainter {
+  const _MountainsPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    if (w <= 0 || h <= 0) return;
+
+    final fill = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+
+    // Две вершины, заполненные до низа.
+    final mountains = Path()
+      ..moveTo(0, h)
+      ..lineTo(w * 0.10, h * 0.72)
+      ..lineTo(w * 0.26, h * 0.14) // левая (высокая) вершина
+      ..lineTo(w * 0.40, h * 0.66)
+      ..lineTo(w * 0.55, h * 0.36) // правая вершина
+      ..lineTo(w * 0.70, h)
+      ..close();
+    canvas.drawPath(mountains, fill);
+
+    // Тонкая диагональная линия хребта вправо.
+    final ridge = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round
+      ..isAntiAlias = true;
+    final line = Path()
+      ..moveTo(w * 0.55, h * 0.36)
+      ..lineTo(w * 0.97, h * 0.04);
+    canvas.drawPath(line, ridge);
+  }
+
+  @override
+  bool shouldRepaint(covariant _MountainsPainter oldDelegate) => false;
 }

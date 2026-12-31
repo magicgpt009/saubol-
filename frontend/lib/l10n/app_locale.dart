@@ -1151,6 +1151,10 @@ abstract final class S {
   static String get mobTabConnection => _en ? 'Connection' : 'Подключение';
   static String get mobTabLogs => _en ? 'Logs' : 'Логи';
   static String get mobTabRouting => _en ? 'Routing' : 'Роутинг';
+  static String get mobTabConnectionShort => _en ? 'Conn.' : 'Подкл.';
+  static String get mobTabLogsShort => _en ? 'Logs' : 'Логи';
+  static String get mobTabDeployShort => _en ? 'Deploy' : 'Деплой';
+  static String get mobTabRoutingShort => _en ? 'Route' : 'Маршрут';
   static String get mobSettingsTitle => _en ? 'Settings' : 'Настройки';
   static String get mobAboutTitle => _en ? 'About' : 'О проекте';
   static String get mobGuideTitle => _en ? 'Setup guide' : 'Инструкция';
@@ -1329,7 +1333,7 @@ abstract final class S {
   static String get mobOpen => _en ? 'Open' : 'Открыть';
   static String get mobConfirm => _en ? 'Confirm' : 'Подтвердить';
   static String get mobOk => 'OK';
-  static String get mobAppName => 'csqttr';
+  static String get mobAppName => 'Saubol';
   static String get mobAuthorAmurcanovDesc => _en
       ? 'Creator and developer of the original csqtt project.'
       : 'Создатель и разработчик оригинального проекта csqtt.';

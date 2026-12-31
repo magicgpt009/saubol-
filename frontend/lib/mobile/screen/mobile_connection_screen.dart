@@ -278,7 +278,8 @@ class _MobileConnectionScreenState extends State<MobileConnectionScreen> {
             Column(
               children: [
                 V2TopBar(
-                  version: widget.version,
+                  title: S.mobAppName,
+                  subtitle: widget.version,
                   onSettings: widget.onSettings,
                   onVersionClick: widget.onVersionClick,
                   actions: [
