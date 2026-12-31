@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 amurcanov
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 #
-# Сборка мобильной версии csqttr (Android) на GitHub Actions.
+# Сборка мобильной версии Saubol (Android) на GitHub Actions.
 
 name: build-mobile
 
@@ -71,7 +71,7 @@ jobs:
       - name: Публикация APK
         uses: actions/upload-artifact@v4
         with:
-          name: csqttr-android
+          name: saubol-android
           path: frontend/build/app/outputs/flutter-apk/*.apk
           if-no-files-found: error
 
@@ -94,6 +94,6 @@ jobs:
           else
             gh release create "$TAG" "${APKS[@]}" \
               --target "$GITHUB_SHA" \
-              --title "csqttr $VERSION" \
-              --notes "Релиз csqttr $VERSION"
+              --title "Saubol $VERSION" \
+              --notes "Релиз Saubol $VERSION"
           fi
