@@ -254,7 +254,11 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(aboutFinder);
-      await tester.pump(const Duration(milliseconds: 350));
+      // AnimatedSwitcher убирает предыдущий экран (Настройки) не сразу —
+      // даём нескольким кадрам завершиться, чтобы надпись осталась одна.
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect(find.text(S.mobDesignBy), findsOneWidget);
       // Блок ссылок на авторов удалён.
       expect(find.text('amurcanov'), findsNothing);
