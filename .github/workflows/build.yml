@@ -56,7 +56,19 @@ jobs:
         run: |
           flutter pub get
           flutter analyze --no-pub lib test
-          flutter test --no-pub
+          set -o pipefail
+          if ! flutter test --no-pub -r expanded 2>&1 | tee "$RUNNER_TEMP/flutter_test.log"; then
+            echo "::error::flutter test: есть упавшие тесты — подробности в step summary и в строках ниже"
+            {
+              echo '### Упавшие тесты Flutter'
+              echo '```'
+              grep -n -E '\[E\]|Expected:|Actual:|Some tests failed|tests passed' "$RUNNER_TEMP/flutter_test.log" | tail -n 60 || true
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            grep -E '\[E\]|Expected:|Actual:' "$RUNNER_TEMP/flutter_test.log" \
+              | head -n 10 | sed 's/^/::error::/' || true
+            exit 1
+          fi
 
       - name: Проверка и тесты ядра Rust
         working-directory: backend
